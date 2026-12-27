@@ -1,0 +1,55 @@
+CREATE DATABASE employee_data
+
+CREATE TABLE employee (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    phone VARCHAR(20),
+    city VARCHAR(20),
+    marks FLOAT
+);
+
+INSERT INTO employee VALUES
+(20, 'Sanskruti', '9876543210', 'Pune', 85),
+(19, 'Samiksha', '9876543211', 'Mumbai', 90),
+(05, 'Ashwini', '9876543212', 'Nashik', 78),
+(09,'Neha', '9426675431', 'Jalgaon',87);
+
+SELECT * FROM employee
+
+SELECT AVG(marks) AS average_marks
+FROM employee;
+
+-----CREATE TABLE 2------
+CREATE TABLE subjects (
+    id INT PRIMARY KEY,
+    subject VARCHAR(50)
+);
+
+INSERT INTO subjects VALUES
+(05, 'Java'),
+(9, 'Python'),
+(19, 'SQL'),
+(20, 'C');
+
+------INNER JOIN-------
+SELECT employee.id,
+       employee.name,
+       employee.city,
+       employee.marks,
+       subjects.subject
+FROM employee
+INNER JOIN subjects
+ON employee.id = subjects.id;
+
+-------INNER JOIN table 3-------
+CREATE TABLE employee_details AS
+SELECT employee.id,
+       employee.name,
+       employee.marks,
+       subjects.subject
+FROM employee
+INNER JOIN subjects
+ON employee.id = subjects.id;
+
+SELECT * FROM employee_details;
+
